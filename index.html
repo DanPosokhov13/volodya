@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Приглашение на мальчишник — Влад</title>
+    <meta name="description" content="Влад, мальчишник 26.07.2026. Сбор в 15:00. Проверь, что точно любишь Юлю." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="top">
+      <div class="top__inner">
+        <div class="brand">
+          <h1 class="brand__title">
+            Канивец Владислав Вячеславович
+            <span class="brand__titleAccent">мы теряем пацана</span>
+          </h1>
+        </div>
+        <div class="top__meta">
+          <div class="metaCard">
+            <div class="metaCard__label">дата</div>
+            <div class="metaCard__value">26.07.2026</div>
+          </div>
+          <div class="metaCard">
+            <div class="metaCard__label">Быть готовым дома</div>
+            <div class="metaCard__value">в 15:00</div>
+          </div>
+          <div class="metaCard metaCard--highlight">
+            <div class="metaCard__label">Важно!</div>
+            <div class="metaCard__value">Побрить жопу и взять банные вещи</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <section class="hero">
+        <div class="hero__copy">
+          <h2 class="hero__headline">
+            Приглашение на <span class="hero__headlineAccent">мальчишник</span>
+          </h2>
+          <p class="hero__text">
+            Вот мы и дождались этого дня
+          </p>
+
+          <div class="hero__callouts" role="note" aria-label="Информация по мероприятию">
+            <div class="callout">
+              <div class="callout__title">Программа</div>
+              <div class="callout__text">шумный вечер с мужиками</div>
+            </div>
+            <div class="callout">
+              <div class="callout__title">АДРЕС</div>
+              <div class="callout__text">а вот хуй тебе</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="hero__media" aria-label="Титульное фото">
+          <div class="photoFrame">
+            <img
+              class="photoFrame__img"
+              src="./content/volodya_4.jpg"
+              alt="Влад в настроении"
+              loading="eager"
+            />
+            <div class="photoFrame__overlay">
+              <div class="sticker">мне сказали быть готовым</div>
+            </div>
+          </div>
+
+          <div class="thumbRow" aria-label="Дополнительные фото (все из папки content)">
+            <div class="thumb">
+              <img src="./content/volodya.jpg" alt="Фото Влад 0" loading="lazy" />
+            </div>
+            <div class="thumb">
+              <img src="./content/volodya_2.jpg" alt="Фото Влад 2" loading="lazy" />
+            </div>
+            <div class="thumb">
+              <img src="./content/volodya_3.jpg" alt="Фото 2" loading="lazy" />
+            </div>
+            <div class="thumb">
+              <img src="./content/volodya_i_posokh.jpg" alt="Фото 3" loading="lazy" />
+            </div>
+            <div class="thumb">
+              <img src="./content/volodya_i_misha.jpg" alt="Фото Миша (кадры из жизни)" loading="lazy" />
+            </div>
+            <div class="thumb">
+              <img src="./content/volodya_i_vitalya.jpg" alt="Фото Виталя (тоже тут)" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="rules">
+        <h3 class="panel__title">Чтобы не облажаться</h3>
+        <div class="panelGrid">
+          <div class="rule">
+            <div class="rule__emoji" aria-hidden="true">⏰</div>
+            <div class="rule__text">
+              <strong>Время.</strong> Сбор в 15:00. Ровно. Без “я на минутку”.
+            </div>
+          </div>
+          <div class="rule">
+            <div class="rule__emoji" aria-hidden="true">🕶️</div>
+            <div class="rule__text">
+              <strong>Просьба.</strong> Не нажрись раньше сбора (по возможности).
+            </div>
+          </div>
+          <div class="rule">
+            <div class="rule__emoji" aria-hidden="true">😄</div>
+            <div class="rule__text">
+              <strong>Настроение.</strong> Если настроение хорошее, то не стесняйся потанцевать с мужиками. (это предложил Курсор, я разъебался)
+            </div>
+          </div>
+        </div>
+
+        <div class="panel__divider" role="separator" aria-hidden="true"></div>
+
+      </section>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <div>Мальчишник для Влада • 26.07.2026 • сбор 15:00</div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Popup #1 -->
+    <div class="modal hidden" id="loveModal1" role="dialog" aria-modal="true" aria-labelledby="loveModal1Title">
+      <div class="modal__backdrop" aria-hidden="true"></div>
+      <div class="modal__card">
+        <div class="modal__title" id="loveModal1Title">Ты любишь Юлю?</div>
+        <div class="modal__buttons">
+          <button class="modal__btn" type="button" data-close="loveModal1">да</button>
+          <button class="modal__btn" type="button" data-close="loveModal1">да</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup #2 -->
+    <div class="modal hidden" id="loveModal2" role="dialog" aria-modal="true" aria-labelledby="loveModal2Title">
+      <div class="modal__backdrop" aria-hidden="true"></div>
+      <div class="modal__card modal__card--louder">
+        <div class="modal__title" id="loveModal2Title">Ты ТОЧНО любишь Юлю?</div>
+        <div class="modal__buttons">
+          <button class="modal__btn" type="button" data-close="loveModal2">да</button>
+          <button class="modal__btn" type="button" data-close="loveModal2">да</button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
