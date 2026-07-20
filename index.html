@@ -134,8 +134,8 @@
       <div class="modal__card">
         <div class="modal__title" id="loveModal1Title">Ты любишь Юлю?</div>
         <div class="modal__buttons">
-          <button class="modal__btn" type="button" data-close="loveModal1">да</button>
-          <button class="modal__btn" type="button" data-close="loveModal1">да</button>
+          <button class="modal__btn" type="button" data-close>да</button>
+          <button class="modal__btn modal__btn--no" type="button" data-no>нет</button>
         </div>
       </div>
     </div>
@@ -146,15 +146,46 @@
       <div class="modal__card modal__card--louder">
         <div class="modal__title" id="loveModal2Title">Ты ТОЧНО любишь Юлю?</div>
         <div class="modal__buttons">
-          <button class="modal__btn" type="button" data-close="loveModal2">да</button>
-          <button class="modal__btn" type="button" data-close="loveModal2">да</button>
+          <button class="modal__btn" type="button" data-close>да</button>
+          <button class="modal__btn modal__btn--no" type="button" data-no>нет</button>
         </div>
       </div>
     </div>
 
-
-
     <script src="./script.js"></script>
+    <script>
+      // Fallback: если внешний script.js не загрузился (file:// / OneDrive)
+      if (!window.__volodyaPopupsReady) {
+        (function () {
+          function showModal(el) {
+            if (el) el.classList.remove("hidden");
+          }
+          function hideModal(el) {
+            if (el) el.classList.add("hidden");
+          }
+          function wireModal(el) {
+            if (!el) return;
+            el.querySelectorAll("[data-close]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                hideModal(el);
+              });
+            });
+            el.querySelectorAll("[data-no]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                window.location.href = "https://guk.mil.ru/kontrakt";
+              });
+            });
+          }
+
+          var m1 = document.getElementById("loveModal1");
+          var m2 = document.getElementById("loveModal2");
+          wireModal(m1);
+          wireModal(m2);
+          setTimeout(function () { showModal(m1); }, 10000);
+          setTimeout(function () { showModal(m2); }, 25000);
+        })();
+      }
+    </script>
   </body>
 </html>
 

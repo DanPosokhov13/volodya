@@ -1,36 +1,45 @@
-const CLOSE_ATTR = "data-close";
-
 function showModal(modalEl) {
+  if (!modalEl) return;
   modalEl.classList.remove("hidden");
 }
 
 function hideModal(modalEl) {
+  if (!modalEl) return;
   modalEl.classList.add("hidden");
 }
 
-function wireModalClose(modalEl) {
+function wireModal(modalEl) {
   if (!modalEl) return;
-  const closeButtons = modalEl.querySelectorAll(`[${CLOSE_ATTR}="${modalEl.id}"]`);
-  closeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => hideModal(modalEl));
+
+  modalEl.querySelectorAll("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      hideModal(modalEl);
+    });
+  });
+
+  modalEl.querySelectorAll("[data-no]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.location.href = "https://guk.mil.ru/kontrakt";
+    });
   });
 }
 
 function init() {
-  const loveModal1 = document.getElementById("loveModal1");
-  const loveModal2 = document.getElementById("loveModal2");
+  var loveModal1 = document.getElementById("loveModal1");
+  var loveModal2 = document.getElementById("loveModal2");
 
-  [loveModal1, loveModal2].forEach((el) => wireModalClose(el));
+  wireModal(loveModal1);
+  wireModal(loveModal2);
 
-  // Popup #1: after 10 seconds
-  window.setTimeout(() => {
-    if (loveModal1) showModal(loveModal1);
-  }, 10_000);
+  window.setTimeout(function () {
+    showModal(loveModal1);
+  }, 10000);
 
-  // Popup #2: after 25 seconds
-  window.setTimeout(() => {
-    if (loveModal2) showModal(loveModal2);
-  }, 25_000);
+  window.setTimeout(function () {
+    showModal(loveModal2);
+  }, 25000);
+
+  window.__volodyaPopupsReady = true;
 }
 
 if (document.readyState === "loading") {
@@ -38,4 +47,3 @@ if (document.readyState === "loading") {
 } else {
   init();
 }
-
